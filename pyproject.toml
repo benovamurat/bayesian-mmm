@@ -1,0 +1,70 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bayesian_mmm"
+version = "0.1.0"
+description = "Bayesian Marketing Mix Model with adstock, saturation, posterior decomposition, and budget allocation."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [
+    { name = "Murat Ova", email = "murat@productphilosophy.com" }
+]
+keywords = [
+    "marketing-mix-modeling",
+    "mmm",
+    "bayesian",
+    "pymc",
+    "adstock",
+    "saturation",
+    "attribution",
+    "causal-inference",
+    "time-series",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Information Analysis",
+]
+dependencies = [
+    "numpy>=1.24",
+    "pandas>=2.0",
+    "scipy>=1.10",
+    "matplotlib>=3.7",
+]
+
+[project.optional-dependencies]
+mcmc = [
+    "pymc>=5.10",
+    "arviz>=0.16",
+]
+test = [
+    "pytest>=7.0",
+    "pymc>=5.10",
+    "arviz>=0.16",
+]
+
+[project.urls]
+Homepage = "https://github.com/benovamurat/bayesian-mmm"
+"Blog Post" = "https://productphilosophy.com/articles/marketing-mix-modeling-privacy-first-era"
+Issues = "https://github.com/benovamurat/bayesian-mmm/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+filterwarnings = [
+    "ignore::DeprecationWarning",
+    "ignore::PendingDeprecationWarning",
+    "ignore::FutureWarning",
+]
